@@ -1,0 +1,102 @@
+import numpy as np
+from scipy.integrate import solve_bvp
+from scipy.linalg import eigh
+import matplotlib.pyplot as plt
+
+xi_min, xi_max, N = 1e-2, 25.0, 1500
+xi = np.linspace(xi_min, xi_max, N)
+
+def bvp_ode(x, y):
+    F, dF = y[0], y[1]
+    sh, sf = np.sin(F / 2.0), np.sin(F)
+    A = x**2 + (sh**2) / (x**2)
+    B = (
+        -2.0 * x * dF
+        + (2.0 * sh**2 / x**3) * dF
+        - (sf / (4.0 * x**2)) * dF**2
+        + 2.0 * sf
+        + (sh**2 * sf) / (2.0 * x**4)
+    )
+    return np.vstack((dF, B / A))
+
+def bvp_bc(ya, yb):
+    return np.array([
+        ya[0] - xi_min * ya[1] - 2.0 * np.pi,
+        yb[1] * xi_max + 2.0 * yb[0]
+    ])
+
+y0 = np.vstack((
+    2.0 * np.pi / (1.0 + (xi / 8.0)**2),
+    -4.0 * np.pi * xi / (64.0 * (1.0 + (xi / 8.0)**2)**2)
+))
+sol = solve_bvp(bvp_ode, bvp_bc, xi, y0, tol=1e-7)
+
+# Interior grid for Sturm-Liouville discretization
+x_int = np.linspace(0.05, 12.0, 800)
+h = x_int[1] - x_int[0]
+F0, dF0 = sol.sol(x_int)[0], sol.sol(x_int)[1]
+
+P_half = (
+    (x_int[:-1] + 0.5 * h)**2
+    + np.sin(0.5 * (F0[:-1] + F0[1:]) / 2.0)**2 / (x_int[:-1] + 0.5 * h)**2
+)
+Q_pot = (
+    2.0 * np.cos(F0)
+    + (np.cos(F0) * dF0**2 + np.sin(F0)**2 / x_int**2) / (2.0 * x_int**2)
+    - 2.0 * np.sin(F0 / 2.0)**2 * dF0 / x_int**3
+)
+W_mat = np.diag(x_int**2)
+
+M = len(x_int)
+L_mat = np.zeros((M, M))
+for i in range(M):
+    p_left = P_half[i - 1] if i > 0 else x_int[0]**2
+    p_right = P_half[i] if i < M - 1 else x_int[-1]**2
+    L_mat[i, i] = (p_left + p_right) / h**2 + Q_pot[i]
+    if i > 0:
+        L_mat[i, i - 1] = -p_left / h**2
+    if i < M - 1:
+        L_mat[i, i + 1] = -p_right / h**2
+
+evals, evecs = eigh(L_mat, W_mat)
+print(f"Lowest Sturm-Liouville breathing eigenvalues: {evals[:4]}")
+
+# Extract & orient ground-state breathing eigenmode eta_1(xi)
+eta_1 = evecs[:, 0]
+if eta_1[np.argmax(np.abs(eta_1))] < 0:
+    eta_1 = -eta_1
+eta_1_scaled = 2.6 * (eta_1 / np.max(eta_1))
+
+# Generate Figure 2: Spectral Stability & Lepton Hierarchy Diagnostics
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), dpi=300)
+
+# Panel (a): Sturm-Liouville Potential & Ground Breathing Mode
+axes[0].plot(x_int, Q_pot, color="#14365d", lw=2.0, label=r"Effective Potential $\mathcal{Q}(\xi)$")
+axes[0].plot(x_int, eta_1_scaled, color="#065f46", ls="--", lw=2.0,
+             label=rf"Breathing Mode $\eta_1(\xi)$ ($\tilde{{\lambda}}_1 \approx {evals[0]:.4f}$)")
+axes[0].axhline(2.0, color="gray", ls=":", lw=1.0, label=r"Asymptotic $\mathcal{Q}(\infty) = 2$")
+axes[0].axhline(0.0, color="black", lw=0.8)
+axes[0].set(xlim=(0, 12), ylim=(-2.4, 5.5),
+            xlabel=r"$\xi = r/\sqrt{\alpha_4}$",
+            ylabel=r"$\mathcal{Q}(\xi),\ \eta_1(\xi)$",
+            title="(a) Sturm-Liouville Potential & Breathing Mode")
+axes[0].legend(fontsize=8, loc="upper right")
+
+# Panel (b): 1D Spherical Bessel Cavity vs. SM Lepton Hierarchy
+gens = [1, 2, 3]
+sm_log = np.log10([1.0, 206.7683, 3477.150])
+bessel_log = np.log10([1.0, 2.8539, 4.4227])
+
+axes[1].plot(gens, sm_log, "o-", color="#991b1b", lw=2.0, label="SM Leptons (1 : 206.77 : 3477.15)")
+axes[1].plot(gens, bessel_log, "s--", color="#14365d", lw=2.0, label="1D Bessel Cavity (1 : 2.85 : 4.42)")
+axes[1].set_xticks([1, 2, 3])
+axes[1].set_xticklabels([r"$n=1\ (e)$", r"$n=2\ (\mu)$", r"$n=3\ (\tau)$"])
+axes[1].set(ylim=(-0.2, 4.0),
+            xlabel="Generation $n$",
+            ylabel=r"$\log_{10}(m_n / m_1)$",
+            title="(b) Bessel Catastrophe vs. Lepton Hierarchy")
+axes[1].legend(fontsize=8, loc="upper left")
+
+plt.tight_layout()
+plt.savefig("TWIST_Spectral_Diagnostics.png")
+plt.show()
