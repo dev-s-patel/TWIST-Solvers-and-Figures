@@ -15,7 +15,7 @@ def bvp_ode(x, y):
         + (2.0 * sh**2 / x**3) * dF
         - (sf / (4.0 * x**2)) * dF**2
         + 2.0 * sf
-        + (sh**2 * sf) / (2.0 * x**4)
+        + (sh**2 * sf) / (x**4)
     )
     return np.vstack((dF, B / A))
 
@@ -59,7 +59,27 @@ for i in range(M):
         L_mat[i, i + 1] = -p_right / h**2
 
 evals, evecs = eigh(L_mat, W_mat)
-print(f"Lowest Sturm-Liouville breathing eigenvalues: {evals[:4]}")
+print(f"Lowest Sturm-Liouville breathing eigenvalues (xi_max=12.0): {evals[:4]}")
+
+# Verify outer-box convergence across domain radii
+for xi_box in [12.0, 18.0, 24.0]:
+    xb = np.linspace(0.05, xi_box, int(800 * xi_box / 12.0))
+    hb = xb[1] - xb[0]
+    Fb, dFb = sol.sol(xb)[0], sol.sol(xb)[1]
+    Pb = (xb[:-1] + 0.5 * hb)**2 + np.sin(0.25 * (Fb[:-1] + Fb[1:]))**2 / (xb[:-1] + 0.5 * hb)**2
+    Qb = 2.0 * np.cos(Fb) + (np.cos(Fb) * dFb**2 + np.sin(Fb)**2 / xb**2) / (2.0 * xb**2) - 2.0 * np.sin(Fb / 2.0)**2 * dFb / xb**3
+    Mb = len(xb)
+    Lb = np.zeros((Mb, Mb))
+    for i in range(Mb):
+        pl = Pb[i - 1] if i > 0 else xb[0]**2
+        pr = Pb[i] if i < Mb - 1 else xb[-1]**2
+        Lb[i, i] = (pl + pr) / hb**2 + Qb[i]
+        if i > 0:
+            Lb[i, i - 1] = -pl / hb**2
+        if i < Mb - 1:
+            Lb[i, i + 1] = -pr / hb**2
+    ev_box = eigh(Lb, np.diag(xb**2), eigvals_only=True)
+    print(f"  xi_max = {xi_box:4.1f} -> lambda_1 = {ev_box[0]:.6f}")
 
 # Extract & orient ground-state breathing eigenmode eta_1(xi)
 eta_1 = evecs[:, 0]
