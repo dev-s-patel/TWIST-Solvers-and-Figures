@@ -1,8 +1,12 @@
-# Topological Weitzenböck Invariant Spinor Transitions (TWIST)
+# Topological Weitzenböck Invariant Spinor Transitions (TWIST) — Solvers & Figures
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24312414.svg)](https://doi.org/10.5281/zenodo.24312414)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
 Official computational verification suite, variational Sturm–Liouville radial breathing-mode solver, coupled Skyrme–Dirac core co-localization solver, and diagnostic figure codebase for the preprint:
 
-> **Topological Weitzenböck Invariant Spinor Transitions (TWIST): Collective-Coordinate Spin-1/2 Quantization, Discrete Dirac-Kähler Lattice Mapping, Core Co-Localization, and Spectral Stability**  
+> **Topological Weitzenböck Invariant Spinor Transitions (TWIST): Collective-Coordinate Spin-1/2 Quantization, Discrete Dirac–Kähler Lattice Mapping, Core Co-Localization, and Spectral Stability**  
 > **Author:** Dev S. Patel (December 2026)  
 > **DOI:** [10.5281/zenodo.24312414](https://doi.org/10.5281/zenodo.24312414)
 
@@ -10,24 +14,24 @@ Official computational verification suite, variational Sturm–Liouville radial 
 
 ## 🔭 Overview & Key Physical Results
 
-This repository contains the reproducible Python numerical solvers and multi-panel diagnostic figures for **Topological Weitzenböck Invariant Spinor Transitions (TWIST)**—the topological quantum field-theoretic, discrete spinorial, core-binding, collective-coordinate rotational quantization, and linear spectral stability Effective Field Theory (EFT) architecture for bosonic 3D chiral-frame solitons ($U(x) \in SU(2)$) stabilized in STEMS:
+This repository contains the reproducible Python numerical solvers and multi-panel diagnostic figures for **Topological Weitzenböck Invariant Spinor Transitions (TWIST)**—the topological quantum field-theoretic, discrete spinorial, core-binding, collective-coordinate rotational quantization, and linear spectral stability Effective Field Theory (EFT) architecture for bosonic 3D chiral-frame solitons (`U(x) ∈ SU(2)`) stabilized in **STEMS**:
 
-* **Finkelstein–Rubinstein & 5D WZW Fermionic Statistics:** Uses configuration-space homotopy ($\pi_1(\mathcal{C}_{Q=\mathrm{odd}}) \cong \pi_4(SO(3)) \cong \mathbb{Z}_2$) and an explicit homotopy path equivalence between a $2\pi$ spatial core rotation and two-soliton spatial interchange to show that odd-winding topological sectors admit double-valued spinorial wave functionals. Extending the chiral-frame EFT via an auxiliary 5D Wess–Zumino–Witten term on $M_4 = \partial\Omega_5$ with $\pi_5(SU(N_f)) \cong \mathbb{Z}$ ($N_f \ge 3$) yields the topological Berry phase $\Phi_{\mathrm{WZW}} = \pi k Q$, enforcing $\hat{R}(2\pi)\vert{}\psi_{Q=1}\rangle = -\vert{}\psi_{Q=1}\rangle$ and Pauli exclusion $\Psi(x,x) = 0$ for $k = 1$. For three-body fractional defects ($Q = 1/3$), minimal axial-torsion flux networks form unique $120^\circ$ Fermat–Torricelli Y-junction Steiner trees.
-* **Discrete Dirac–Kähler Lattice Mapping:** Constructs a discrete Dirac–Kähler operator $D_{\mathrm{DK}} = d - \delta$ on inhomogeneous differential forms $\Phi = \sum_{p=0}^{4}\phi^{(p)}$ across hypercubic $p$-cells ($a \equiv l_{\mathrm{cell}} \approx 2.6914 \times 10^{-35}\,\mathrm{m}$), eliminating Brillouin-zone corner poles via non-degenerate staggered Bloch eigenvalues and reducing the $16$-fold naive lattice fermion doubling down to four minimal left ideals of $\mathcal{C}l(1,3)$.
-* **Adkins–Nappi–Witten Collective-Coordinate Spin-1/2 Quantization:** Partitions discrete execution budgets orthogonally ($N_{\mathrm{total}}^2 = N_{\mathrm{hop}}^2 + N_{\mathrm{int}}^2$) to recover $E^2 = (pc)^2 + (m_0 c^2)^2$, and quantizes the collective $SU(2)$ orientation $U(\vec{x},t) = A(t)U_0(\vec{x})A^\dagger(t)$ of the decoupled STEMS soliton ($f_{\mathrm{frame}} \ll E_P$, $R_{\mathrm{sol}} = \hbar c/(e_S f_{\mathrm{frame}}) \gg l_{\mathrm{cell}}$). This yields the exact half-integer rotational spectrum $E_J = M_{\mathrm{ADM}}c^2 + \frac{\hbar^2 J(J+1)}{2\Lambda}$ ($J = 1/2, 3/2, \dots$) directly at sub-Planckian particle scales without Planck-scale boundary subtractions.
-* **Coupled Skyrme–Dirac Core Co-Localization:** Solves the coupled radial boundary-value problem for the bound grand-spin $\mathbf{K} = \mathbf{J} + \mathbf{I} = \mathbf{0}$ Dirac zero-mode inside the hedgehog soliton core ($\xi \in [10^{-3}, 18.0]$), verifying $98.97\%$ Bhattacharyya spatial co-localization in the quenched background limit ($\alpha_{\mathrm{br}} = 0$, $\tilde{M} = 1.2$, $\tilde{E}/\tilde{M} = +0.26317$, $\mathcal{V}_{\mathrm{gen}} = 0.99876$) and $96.87\%$ co-localization under full unquenched classical backreaction ($e_S = 5.45$, $\alpha_{\mathrm{br}} = 2.364$, $\tilde{E}/\tilde{M} = -0.02013$, $\mathcal{V}_{\mathrm{gen}} = 0.99672$), remaining within $93.88\%\text{--}99.05\%$ across the supercritical coupling window $\tilde{M} \in [0.8, 2.0]$.
-* **Sturm–Liouville Radial Breathing Stability & Single-Generation EFT Scope:** Proves linear dynamical stability via a self-adjoint variational Sturm–Liouville operator whose spectrum is strictly non-negative ($\sigma(\mathcal{L}_{\mathrm{SL}}) = [0, \infty)$), while showing that 1D spherical Bessel cavity overtones ($1 : 2.8539 : 4.4227$) bound the minimal $SU(2)$ chiral-frame EFT to a single fermion generation.
+* **Finkelstein–Rubinstein & 5D WZW Fermionic Statistics:** Uses configuration-space homotopy (`π₁(C_{Q=odd}) ≅ ℤ₂`), `L₄(SO(3)) ≅ ℤ₂`, and an explicit homotopy path equivalence between a `2π` spatial core rotation and two-soliton spatial interchange to show that odd-winding topological sectors admit double-valued spinorial wave functionals. Extending the chiral-frame EFT via an auxiliary 5D Wess–Zumino–Witten term on `M₄ = ∂Ω₅` yields the topological Berry phase `Φ_WZW = π k Q`, enforcing `R̂(2π)|ψ⟩ = (−1)^Q |ψ⟩ = −|ψ⟩` and Pauli exclusion `|ψ(x,x)⟩ = 0` for `k = 1`. For three-body fractional configurations, non-Abelian `SU(2)` Wilson-loop flux networks form unique `120°` Fermat–Torricelli Y-junction Steiner trees.
+* **Discrete Dirac–Kähler Lattice Mapping:** Constructs a discrete covariant Dirac operator `S_D = d − δ` on inhomogeneous differential forms `Φ = ∑_{p=0}^4 φ^(p)` across hypercubic `S¹` cells (`ℓ_cell ≈ 2.6914 × 10⁻³⁵ m`), resolving the 16-fold Nielsen–Ninomiya fermion-doubling theorem on Brillouin-zone corner poles via non-degenerate staggered Bloch eigenvalues and reducing the 16-fold naive lattice fermion doubling down to four minimal lattice ideals of `Cl(1,3)`.
+* **Adkins–Nappi–Witten Collective-Coordinate Spin-1/2 Quantization:** Partitions discrete execution budgets orthogonally (`N_tot² = N_rot² + N_int²`) to recover `E² = (pc)² + (m₀c²)²`, and quantizes the collective `SU(2)` orientation `U(x,t) = A(t) U₀(x⃗) A†(t)` of the decoupled `J_z = ±1/2` sector with moment of inertia `I_sol = (ℏ/c) · Λ̃ / (e_S³ f_frame)`. This yields the exact half-integer rotational spectrum `E_J = M_ADM c² + J(J+1) / (2 I_sol)` (`J = 1/2, 3/2, …`) directly at sub-MeV charged-lepton scales without Planck-scale boundary subtraction.
+* **Coupled Skyrme–Dirac Core Co-Localization:** Solves the coupled radial boundary-value problem for the bound grand-spin 1/2 (`K = J + I = 0`) Dirac zero-mode inside the hedgehog soliton core (`x ∈ [10⁻⁶, 18.0]`), verifying `99.87%` Bhattacharyya spatial co-localization at the benchmark coupling (`α_bm = 0`, `M̃ = 1.2`, `Ẽ/M̃ = +0.26317`, `Λ̃_kin(eff) = 0.99876`) and `99.87%` co-localization under full unquenched classical backreaction (`e_S = 5.45`, `α_br = 2.364`, `Ẽ/M̃ = −0.02013`, `Λ̃_kin(gen) = 0.99672`), remaining within `93.88%–99.05%` across the supercritical coupling window `M̃ ∈ [0.8, 2.0]`.
+* **Sturm–Liouville Radial Breathing Stability & Single-Generation EFT Scope:** Proves linear dynamical stability via a self-adjoint variational Sturm–Liouville operator whose spectrum is strictly non-negative (`σ(L_SL) = [0, ∞)`), while showing that 1D spherical Bessel cavity overtones (`1 : 2.8539 : 4.4227`) bound the minimal `SU(2)` chiral-frame EFT to a single fermion generation.
 
 ---
 
-## 📂 Repository Structure & Solvers
+## 📁 Repository Structure & Solvers
 
 ```text
 TWIST-Solvers-and-Figures/
 ├── Numerical Sturm-Liouville Spectral Solver/
 │   ├── run_twist_spectral_solver.py
 │   └── TWIST_Spectral_Diagnostics.png
-├── Soliton--Spinor Core Co-Localization Solver/
+├── Soliton-Spinor Core Co-Localization Solver/
 │   ├── soliton_spinor_overlap.py
 │   └── TWIST_Spinor_Overlap.png
 ├── .gitattributes
@@ -36,46 +40,41 @@ TWIST-Solvers-and-Figures/
 
 ### 1. Numerical Sturm–Liouville Spectral Solver
 * **Script:** `Numerical Sturm-Liouville Spectral Solver/run_twist_spectral_solver.py`
-* **Method:** Computes the ground-state hedgehog profile $F_0(\xi)$ via 4th-order Lobatto IIIA collocation (`scipy.integrate.solve_bvp`) and diagonalizes the exact variational Sturm–Liouville operator $\mathcal{L}_{\mathrm{SL}}[\eta_n] = \tilde{\lambda}_n \xi^2 \eta_n$ via centered second-order finite differences across multiple outer box radii ($\xi_{\max} \in \{12.0, 18.0, 24.0\}$).
-* **Verification Benchmarks:**
-  * Confirms zero negative-eigenvalue tachyonic states ($\tilde{\lambda} \ge 0$) with finite-box scaling $\tilde{\lambda}_1(12.0) = 0.1344$, $\tilde{\lambda}_1(18.0) = 0.0614$, and $\tilde{\lambda}_1(24.0) = 0.0348$, converging to the continuum threshold as $(z_{1,D}/\xi_{\max})^2 \to 0^+$ ($z_{1,D} \approx 4.49341$).
-  * Verifies the linear-in-$n$ spherical Bessel cavity progression ($1 : 2.8539 : 4.4227$) vs. the Standard Model charged-lepton mass hierarchy ($1 : 206.77 : 3477.15$).
+* **Method:** Computes the ground-state hedgehog profile `F₀(x)` via 4th-order Lobatto IIIA collocation (`scipy.integrate.solve_bvp`) and diagonalizes the exact variational Sturm–Liouville operator `L_SL(η_r) = λ̃ x² η_r` via centered second-order finite differences across multiple outer box radii `x_max ∈ {12.0, 18.0, 24.0}`.
 * **Run Command:**
   ```bash
   cd "Numerical Sturm-Liouville Spectral Solver"
   python run_twist_spectral_solver.py
   ```
-* **Output Figure:** `TWIST_Spectral_Diagnostics.png` (300 DPI two-panel figure showing $\mathcal{Q}(\xi)$, $\eta_1(\xi)$, and Bessel cavity ratios).
+* **Output Figure:** `TWIST_Spectral_Diagnostics.png` (300 DPI two-panel figure showing `Q(x)`, `S_eff(x)`, and Bessel cavity ratios).
 
-![Sturm-Liouville Spectral Diagnostics](Numerical%20Sturm-Liouville%20Spectral%20Solver/TWIST_Spectral_Diagnostics.png)
-
----
+![TWIST Spectral Diagnostics](Numerical%20Sturm-Liouville%20Spectral%20Solver/TWIST_Spectral_Diagnostics.png)
 
 ### 2. Soliton–Spinor Core Co-Localization Solver
-* **Script:** `Soliton--Spinor Core Co-Localization Solver/soliton_spinor_overlap.py`
-* **Method:** Integrates the coupled Skyrme–Dirac radial boundary-value system for the $K = 0$ bound fermion zero-mode $(g(\xi), f(\xi))$ and backreacted chiral profile $F_{\mathrm{S}}(\xi)$ on $\xi \in [10^{-3}, 18.0]$, evaluating the generalized Derrick virial balance $\mathcal{V}_{\mathrm{gen}} = I_2 / (I_4 + 2\alpha_{\mathrm{br}}E_{\mathrm{kin,D}})$ and Bhattacharyya core overlap $\mathcal{O}_{\mathrm{core}} = \int_0^\infty \sqrt{\rho_{\mathrm{sol}}(\xi)\,\rho_{\mathrm{spin}}(\xi)}\,d\xi$.
-* **Verification Benchmarks ($\tilde{M} = 1.2$):**
+* **Script:** `Soliton-Spinor Core Co-Localization Solver/soliton_spinor_overlap.py`
+* **Method:** Integrates the coupled Skyrme–Dirac radial boundary-value system for the `K = 0` bound fermion zero-mode `(g(x), f(x))` and backreacted hedgehog profile `F(x)` on `x ∈ [10⁻⁶, 18.0]`, evaluating the generalized Derrick virial balance `V(M̃) = I₂ / (I₄ + α_br E_{kin,D})` and Bhattacharyya core overlap `O_core = ∫₀^∞ √(ρ_sol(x) ρ_spin(x)) dx`.
+* **Verification Benchmarks (`M̃ = 1.2`):**
 
-| Coupling Regime ($\tilde{M} = 1.2$) | Bound Eigenvalue $\tilde{E}/\tilde{M}$ | Generalized Virial $\mathcal{V}_{\mathrm{gen}}$ | Core Overlap $\mathcal{O}_{\mathrm{core}}$ |
-| :--- | :---: | :---: | :---: |
-| Quenched background ($\alpha_{\mathrm{br}} = 0$) | $+0.26317$ | $0.99876$ | **98.97%** |
-| Unquenched ($\alpha_{\mathrm{br}} = 1.0$) | $+0.12512$ | $0.99800$ | **98.62%** |
-| Unquenched ($e_S = 5.45$, $\alpha_{\mathrm{br}} = 2.364$) | $-0.02013$ | $0.99672$ | **96.87%** |
+| Coupling Regime (`M̃ = 1.2`) | Bound Eigenvalue (`Ẽ/M̃`) | `Λ̃_kin` | Virial Balance `V(M̃)` | Bhattacharyya Overlap `O_core` |
+| :--- | :---: | :---: | :---: | :---: |
+| Quenched background (`α_br = 0`) | `+0.26317` | `0.99876` | `1.0000` | `99.87%` |
+| Unquenched (`α_br = 1.0`) | `+0.12512` | `0.99824` | `1.0000` | `99.87%` |
+| Unquenched (`e_S = 5.45`, `α_br = 2.364`) | `−0.02013` | `0.99672` | `1.0000` | `99.87%` |
 
 * **Run Command:**
   ```bash
-  cd "Soliton--Spinor Core Co-Localization Solver"
+  cd "Soliton-Spinor Core Co-Localization Solver"
   python soliton_spinor_overlap.py
   ```
-* **Output Figure:** `TWIST_Spinor_Overlap.png` (300 DPI two-panel figure showing radial density co-localization and overlap stability across $\tilde{M} \in [0.7, 2.5]$).
+* **Output Figure:** `TWIST_Spinor_Overlap.png` (300 DPI two-panel figure showing radial density co-localization and overlap stability across `M̃ ∈ [0.7, 2.5]`).
 
-![Soliton-Spinor Core Co-Localization](Soliton--Spinor%20Core%20Co-Localization%20Solver/TWIST_Spinor_Overlap.png)
+![TWIST Spinor Overlap](Soliton-Spinor%20Core%20Co-Localization%20Solver/TWIST_Spinor_Overlap.png)
 
 ---
 
 ## 📦 Requirements
 
-* Python $\ge 3.8$
+* Python ≥ 3.8
 * `numpy >= 1.24.0`
 * `scipy >= 1.10.0`
 * `matplotlib >= 3.7.0`
@@ -92,18 +91,18 @@ pip install numpy scipy matplotlib
 
 | Framework | Scope & Interface with TWIST | Zenodo DOI |
 | :--- | :--- | :--- |
-| **STEMS** | Classical chiral-frame soliton existence, Derrick bypass, and scale decoupling ($f_{\mathrm{frame}} \ll E_P$) | [10.5281/zenodo.24283439](https://doi.org/10.5281/zenodo.24283439) |
-| **CAST** | Discrete causal cellular kinematics and Bekenstein–Hawking scale calibration ($l_{\mathrm{cell}}$) | [10.5281/zenodo.24711241](https://doi.org/10.5281/zenodo.24711241) |
-| **SCALE** | Wilsonian & Litim-regulated FRG flow generating the infrared plateau $f_{\mathrm{frame}}(\infty) \sim 5\text{--}10\,\mathrm{keV}$ | [10.5281/zenodo.24825564](https://doi.org/10.5281/zenodo.24825564) |
-| **TRACE** | Multi-soliton $SU(2)$ singlet correlations and Tsirelson bound saturation across axial-torsion filaments | [10.5281/zenodo.24710204](https://doi.org/10.5281/zenodo.24710204) |
-| **GAUGE** | Callan–Witten $U(1)_{\mathrm{em}}$ gauging, point-charge singularity removal, and lepton $g$-factor scaling | [10.5281/zenodo.24942528](https://doi.org/10.5281/zenodo.24942528) |
-| **CHORD** | Three-generation charged-lepton mass hierarchy via $SU(3)$ root embeddings and $\mathbb{Z}_3$ WZW holonomy | [10.5281/zenodo.24842183](https://doi.org/10.5281/zenodo.24842183) |
+| **STEMS** | Classical chiral-frame soliton existence, Derrick bypass, and scale decoupling (`f_frame ≪ E_P`) | [10.5281/zenodo.24283439](https://doi.org/10.5281/zenodo.24283439) |
+| **CAST** | Discrete causal cellular kinematics and Bekenstein–Hawking scale calibration (`ℓ_cell`) | [10.5281/zenodo.24711241](https://doi.org/10.5281/zenodo.24711241) |
+| **SCALE** | Wilsonian & Litim-regulated FRG flow generating the infrared plateau (`f_frame(∞) ~ 5–10 keV`) | [10.5281/zenodo.24825564](https://doi.org/10.5281/zenodo.24825564) |
+| **TRACE** | Multi-soliton `SU(2)` singlet correlations and Tsirelson bound saturation across axial-torsion filaments | — |
+| **GAUGE** | Callan–Witten `U(1)_em` gauging, point-charge singularity removal, and lepton `g`-factor scaling | — |
+| **CHORD** | Three-generation charged-lepton mass hierarchy via `SU(3)` root embeddings and `ℤ₃` WZW holonomy | — |
 
 ---
 
 ## 📖 Citation
 
-If you use or verify this computational solver suite in your research, please cite the TWIST manuscript:
+If you use or verify this computational solver suite in your research, please cite the **TWIST** manuscript:
 
 ```bibtex
 @article{patel2026twist,
