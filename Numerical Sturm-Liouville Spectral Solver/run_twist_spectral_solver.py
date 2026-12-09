@@ -3,21 +3,15 @@ from scipy.integrate import solve_bvp
 from scipy.linalg import eigh
 import matplotlib.pyplot as plt
 
-xi_min, xi_max, N = 1e-2, 25.0, 1500
+xi_min, xi_max, N = 1e-3, 25.0, 1500
 xi = np.linspace(xi_min, xi_max, N)
 
 def bvp_ode(x, y):
     F, dF = y[0], y[1]
-    sh, sf = np.sin(F / 2.0), np.sin(F)
-    A = x**2 + (sh**2) / (x**2)
-    B = (
-        -2.0 * x * dF
-        + (2.0 * sh**2 / x**3) * dF
-        - (sf / (4.0 * x**2)) * dF**2
-        + 2.0 * sf
-        + (sh**2 * sf) / (x**4)
-    )
-    return np.vstack((dF, B / A))
+    fS, dfS = 0.5 * F, 0.5 * dF
+    sinf, sin2f = np.sin(fS), np.sin(2.0 * fS)
+    ddfS = (-2.0 * x * dfS - sin2f * (dfS**2 - 1.0 - sinf**2 / x**2)) / (x**2 + 2.0 * sinf**2)
+    return np.vstack((dF, 2.0 * ddfS))
 
 def bvp_bc(ya, yb):
     return np.array([
@@ -26,71 +20,50 @@ def bvp_bc(ya, yb):
     ])
 
 y0 = np.vstack((
-    2.0 * np.pi / (1.0 + (xi / 8.0)**2),
-    -4.0 * np.pi * xi / (64.0 * (1.0 + (xi / 8.0)**2)**2)
+    4.0 * np.arctan(1.5 / xi**2),
+    -12.0 * xi / (xi**4 + 2.25)
 ))
-sol = solve_bvp(bvp_ode, bvp_bc, xi, y0, tol=1e-7)
+sol = solve_bvp(bvp_ode, bvp_bc, xi, y0, tol=1e-8, max_nodes=15000)
 
-# Interior grid for Sturm-Liouville discretization
-x_int = np.linspace(0.05, 12.0, 800)
-h = x_int[1] - x_int[0]
-F0, dF0 = sol.sol(x_int)[0], sol.sol(x_int)[1]
-
-P_half = (
-    (x_int[:-1] + 0.5 * h)**2
-    + np.sin(0.5 * (F0[:-1] + F0[1:]) / 2.0)**2 / (x_int[:-1] + 0.5 * h)**2
-)
-Q_pot = (
-    2.0 * np.cos(F0)
-    + (np.cos(F0) * dF0**2 + np.sin(F0)**2 / x_int**2) / (2.0 * x_int**2)
-    - 2.0 * np.sin(F0 / 2.0)**2 * dF0 / x_int**3
-)
-W_mat = np.diag(x_int**2)
-
-M = len(x_int)
-L_mat = np.zeros((M, M))
-for i in range(M):
-    p_left = P_half[i - 1] if i > 0 else x_int[0]**2
-    p_right = P_half[i] if i < M - 1 else x_int[-1]**2
-    L_mat[i, i] = (p_left + p_right) / h**2 + Q_pot[i]
-    if i > 0:
-        L_mat[i, i - 1] = -p_left / h**2
-    if i < M - 1:
-        L_mat[i, i + 1] = -p_right / h**2
-
-evals, evecs = eigh(L_mat, W_mat)
-print(f"Lowest Sturm-Liouville breathing eigenvalues (xi_max=12.0): {evals[:4]}")
-
-# Verify outer-box convergence across domain radii
-for xi_box in [12.0, 18.0, 24.0]:
-    xb = np.linspace(0.05, xi_box, int(800 * xi_box / 12.0))
+def solve_sl_box(xi_box, n_pts):
+    xb = np.linspace(0.05, xi_box, n_pts)
     hb = xb[1] - xb[0]
     Fb, dFb = sol.sol(xb)[0], sol.sol(xb)[1]
-    Pb = (xb[:-1] + 0.5 * hb)**2 + np.sin(0.25 * (Fb[:-1] + Fb[1:]))**2 / (xb[:-1] + 0.5 * hb)**2
-    Qb = 2.0 * np.cos(Fb) + (np.cos(Fb) * dFb**2 + np.sin(Fb)**2 / xb**2) / (2.0 * xb**2) - 2.0 * np.sin(Fb / 2.0)**2 * dFb / xb**3
+    ddFb = bvp_ode(xb, np.vstack((Fb, dFb)))[1]
+    P_half = (xb[:-1] + 0.5 * hb)**2 + 2.0 * np.sin(0.25 * (Fb[:-1] + Fb[1:]))**2
+    Q_pot = (
+        2.0 * np.cos(Fb)
+        + (3.0 * np.sin(Fb)**2 - 4.0 * np.sin(Fb / 2.0)**4) / (2.0 * xb**2)
+        - np.cos(Fb) * dFb**2
+        - np.sin(Fb) * ddFb
+    )
     Mb = len(xb)
     Lb = np.zeros((Mb, Mb))
     for i in range(Mb):
-        pl = Pb[i - 1] if i > 0 else xb[0]**2
-        pr = Pb[i] if i < Mb - 1 else xb[-1]**2
-        Lb[i, i] = (pl + pr) / hb**2 + Qb[i]
+        pl = P_half[i - 1] if i > 0 else xb[0]**2
+        pr = P_half[i] if i < Mb - 1 else xb[-1]**2
+        Lb[i, i] = (pl + pr) / hb**2 + Q_pot[i]
         if i > 0:
             Lb[i, i - 1] = -pl / hb**2
         if i < Mb - 1:
             Lb[i, i + 1] = -pr / hb**2
-    ev_box = eigh(Lb, np.diag(xb**2), eigvals_only=True)
+    evals, evecs = eigh(Lb, np.diag(xb**2))
+    return xb, Q_pot, evals, evecs
+
+x_int, Q_pot, evals, evecs = solve_sl_box(12.0, 800)
+print(f"Lowest Sturm-Liouville breathing eigenvalues (xi_max=12.0): {evals[:4]}")
+
+for xi_box in [12.0, 18.0, 24.0]:
+    _, _, ev_box, _ = solve_sl_box(xi_box, int(800 * xi_box / 12.0))
     print(f"  xi_max = {xi_box:4.1f} -> lambda_1 = {ev_box[0]:.6f}")
 
-# Extract & orient ground-state breathing eigenmode eta_1(xi)
 eta_1 = evecs[:, 0]
 if eta_1[np.argmax(np.abs(eta_1))] < 0:
     eta_1 = -eta_1
 eta_1_scaled = 2.6 * (eta_1 / np.max(eta_1))
 
-# Generate Figure 2: Spectral Stability & Lepton Hierarchy Diagnostics
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), dpi=300)
 
-# Panel (a): Sturm-Liouville Potential & Ground Breathing Mode
 axes[0].plot(x_int, Q_pot, color="#14365d", lw=2.0, label=r"Effective Potential $\mathcal{Q}(\xi)$")
 axes[0].plot(x_int, eta_1_scaled, color="#065f46", ls="--", lw=2.0,
              label=rf"Breathing Mode $\eta_1(\xi)$ ($\tilde{{\lambda}}_1 \approx {evals[0]:.4f}$)")
@@ -102,7 +75,6 @@ axes[0].set(xlim=(0, 12), ylim=(-2.4, 5.5),
             title="(a) Sturm-Liouville Potential & Breathing Mode")
 axes[0].legend(fontsize=8, loc="upper right")
 
-# Panel (b): 1D Spherical Bessel Cavity vs. SM Lepton Hierarchy
 gens = [1, 2, 3]
 sm_log = np.log10([1.0, 206.7683, 3477.150])
 bessel_log = np.log10([1.0, 2.8539, 4.4227])
@@ -119,4 +91,4 @@ axes[1].legend(fontsize=8, loc="upper left")
 
 plt.tight_layout()
 plt.savefig("TWIST_Spectral_Diagnostics.png")
-plt.show()
+plt.close(fig)
